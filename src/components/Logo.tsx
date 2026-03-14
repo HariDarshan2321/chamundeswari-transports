@@ -1,130 +1,80 @@
 import React from 'react'
 
-const TrishulIcon = () => (
+interface LogoProps {
+  /** 'light' = cream text (for dark navbar/hero), 'dark' = green text (for light bg) */
+  variant?: 'light' | 'dark'
+  size?: number
+}
+
+export const LogoMark = ({ size = 44 }: { size?: number }) => (
   <svg
-    viewBox="0 0 40 40"
-    fill="none"
+    viewBox="0 0 64 64"
+    width={size}
+    height={size}
     xmlns="http://www.w3.org/2000/svg"
-    width="40"
-    height="40"
+    aria-hidden="true"
   >
-    {/* Center prong */}
-    <path
-      d="M20 8 L20 26"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Left prong: curves up from left side to meet center at top */}
-    <path
-      d="M14 18 C14 14 17 10 20 8"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Right prong: curves up from right side to meet center at top */}
-    <path
-      d="M26 18 C26 14 23 10 20 8"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Left prong tip extension */}
-    <path
-      d="M14 12 L14 18"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Right prong tip extension */}
-    <path
-      d="M26 12 L26 18"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Staff below prongs */}
-    <path
-      d="M20 26 L20 36"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
+    <circle cx="32" cy="32" r="31" fill="#1B4332"/>
+    {/* Trishul center prong */}
+    <line x1="32" y1="10" x2="32" y2="44" stroke="#FDF6EC" strokeWidth="3.5" strokeLinecap="round"/>
+    {/* Left prong arc */}
+    <path d="M22 28 C22 20 27 12 32 10" fill="none" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
+    <line x1="22" y1="20" x2="22" y2="28" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
+    {/* Right prong arc */}
+    <path d="M42 28 C42 20 37 12 32 10" fill="none" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
+    <line x1="42" y1="20" x2="42" y2="28" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
     {/* Crossbar */}
-    <path
-      d="M16 28 L24 28"
-      stroke="#6B3A2A"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Coffee branch — curving left from staff */}
-    <path
-      d="M18 31 C15 30 12 31 11 33"
-      stroke="#1B4332"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Coffee cherry left (at end of branch) */}
-    <circle cx="11" cy="33" r="2.5" fill="#1B4332" />
-
-    {/* Coffee branch — curving right from staff */}
-    <path
-      d="M22 31 C25 30 28 31 29 33"
-      stroke="#1B4332"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-
-    {/* Coffee cherry right (at end of branch) */}
-    <circle cx="29" cy="33" r="2.5" fill="#1B4332" />
+    <line x1="27" y1="46" x2="37" y2="46" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
+    {/* Coffee branches */}
+    <path d="M30 49 C26 48 22 49 20 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round"/>
+    <circle cx="20" cy="52" r="4" fill="#c0392b"/>
+    <path d="M34 49 C38 48 42 49 44 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round"/>
+    <circle cx="44" cy="52" r="4" fill="#c0392b"/>
   </svg>
 )
 
-export const LogoMark = () => <TrishulIcon />
+export const Logo = ({ variant = 'light', size = 44 }: LogoProps) => {
+  const primary = variant === 'light' ? '#FDF6EC' : '#1B4332'
+  const secondary = variant === 'light' ? '#c8a85a' : '#6B3A2A'
 
-export const Logo = () => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: '10px', width: '240px' }}>
-    <TrishulIcon />
-    <div>
-      <div
-        style={{
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+      <LogoMark size={size} />
+      <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
+        <span style={{
+          fontFamily: 'var(--font-playfair), Georgia, serif',
           fontWeight: 700,
-          fontSize: '14px',
-          color: '#1B4332',
-          letterSpacing: '0.05em',
-          lineHeight: 1.2,
-        }}
-      >
-        CHAMUNDESWARI TRANSPORTS
-      </div>
-      <div
-        style={{
-          fontSize: '11px',
-          color: '#6B3A2A',
-          letterSpacing: '0.03em',
-        }}
-      >
-        Virajpet · Coorg
+          fontSize: '15px',
+          color: primary,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+        }}>
+          Chamundeswari
+        </span>
+        <span style={{
+          fontFamily: 'var(--font-playfair), Georgia, serif',
+          fontWeight: 700,
+          fontSize: '15px',
+          color: primary,
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          marginTop: '1px',
+        }}>
+          Transports
+        </span>
+        <span style={{
+          fontFamily: 'var(--font-inter), system-ui, sans-serif',
+          fontSize: '10px',
+          color: secondary,
+          letterSpacing: '0.14em',
+          textTransform: 'uppercase',
+          marginTop: '4px',
+        }}>
+          Virajpet · Coorg
+        </span>
       </div>
     </div>
-  </div>
-)
+  )
+}
 
 export default Logo

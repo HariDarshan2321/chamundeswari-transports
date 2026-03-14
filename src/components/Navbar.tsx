@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { Logo } from '@/components/Logo'
 
 const navLinks = [
   { label: 'Home', href: '/' },
@@ -10,22 +11,6 @@ const navLinks = [
   { label: 'Contact', href: '/contact' },
 ]
 
-// Trishul + coffee branch icon, cream-on-dark variant
-const TrishulIconCream = () => (
-  <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="36" height="36">
-    <path d="M20 8 L20 26" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M14 18 C14 14 17 10 20 8" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M26 18 C26 14 23 10 20 8" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M14 12 L14 18" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M26 12 L26 18" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M20 26 L20 36" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M16 28 L24 28" stroke="#FDF6EC" strokeWidth="2" strokeLinecap="round" />
-    <path d="M18 31 C15 30 12 31 11 33" stroke="#c8a882" strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="11" cy="33" r="2.5" fill="#c8a882" />
-    <path d="M22 31 C25 30 28 31 29 33" stroke="#c8a882" strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="29" cy="33" r="2.5" fill="#c8a882" />
-  </svg>
-)
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -51,45 +36,8 @@ export default function Navbar() {
       }}
     >
       {/* Logo */}
-      <Link href="/" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '11px' }}>
-        <TrishulIconCream />
-        <div style={{ lineHeight: 1 }}>
-          <div
-            style={{
-              fontFamily: 'var(--font-playfair)',
-              fontWeight: 700,
-              fontSize: '15px',
-              color: '#FDF6EC',
-              letterSpacing: '0.1em',
-              lineHeight: 1.15,
-            }}
-          >
-            CHAMUNDESWARI
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--font-playfair)',
-              fontWeight: 400,
-              fontSize: '11px',
-              color: '#c8a882',
-              letterSpacing: '0.18em',
-              lineHeight: 1.4,
-            }}
-          >
-            TRANSPORTS
-          </div>
-          <div
-            style={{
-              fontFamily: 'var(--font-inter)',
-              fontSize: '10px',
-              color: 'rgba(253,246,236,0.55)',
-              letterSpacing: '0.06em',
-              lineHeight: 1.4,
-            }}
-          >
-            Virajpet · Coorg
-          </div>
-        </div>
+      <Link href="/" style={{ textDecoration: 'none' }}>
+        <Logo variant="light" size={40} />
       </Link>
 
       {/* Desktop nav links */}
