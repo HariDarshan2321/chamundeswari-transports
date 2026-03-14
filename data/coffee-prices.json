@@ -1,0 +1,27 @@
+{
+  "lastUpdated": "2026-03-14",
+  "india": {
+    "arabicaPlantation": {
+      "price": 738.5,
+      "unit": "₹/kg",
+      "change": 0
+    },
+    "robusta": {
+      "price": 437.5,
+      "unit": "₹/kg",
+      "change": 0
+    }
+  },
+  "international": {
+    "arabicaICE": {
+      "price": 3.42,
+      "unit": "USD/lb",
+      "change": 0
+    },
+    "robustaLondon": {
+      "price": 5180,
+      "unit": "USD/tonne",
+      "change": 0
+    }
+  }
+}

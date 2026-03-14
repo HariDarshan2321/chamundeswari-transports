@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://chamundeshwaritransports.com
+
+# Sitemaps
+Sitemap: https://chamundeshwaritransports.com/sitemap.xml
