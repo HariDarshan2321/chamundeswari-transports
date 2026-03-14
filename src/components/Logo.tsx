@@ -6,6 +6,10 @@ interface LogoProps {
   size?: number
 }
 
+/**
+ * Trishul mark — three upward prongs (center tallest, side prongs curve outward),
+ * staff + crossbar below, coffee branches with red cherries at base.
+ */
 export const LogoMark = ({ size = 44 }: { size?: number }) => (
   <svg
     viewBox="0 0 64 64"
@@ -14,22 +18,48 @@ export const LogoMark = ({ size = 44 }: { size?: number }) => (
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <circle cx="32" cy="32" r="31" fill="#1B4332"/>
-    {/* Trishul center prong */}
-    <line x1="32" y1="10" x2="32" y2="44" stroke="#FDF6EC" strokeWidth="3.5" strokeLinecap="round"/>
-    {/* Left prong arc */}
-    <path d="M22 28 C22 20 27 12 32 10" fill="none" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
-    <line x1="22" y1="20" x2="22" y2="28" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
-    {/* Right prong arc */}
-    <path d="M42 28 C42 20 37 12 32 10" fill="none" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
-    <line x1="42" y1="20" x2="42" y2="28" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
-    {/* Crossbar */}
-    <line x1="27" y1="46" x2="37" y2="46" stroke="#FDF6EC" strokeWidth="3" strokeLinecap="round"/>
-    {/* Coffee branches */}
-    <path d="M30 49 C26 48 22 49 20 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="20" cy="52" r="4" fill="#c0392b"/>
-    <path d="M34 49 C38 48 42 49 44 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round"/>
-    <circle cx="44" cy="52" r="4" fill="#c0392b"/>
+    {/* Dark green circle background */}
+    <circle cx="32" cy="32" r="31" fill="#1B4332" />
+
+    {/* ── Staff (handle) ── */}
+    <line x1="32" y1="40" x2="32" y2="55" stroke="#FDF6EC" strokeWidth="3.5" strokeLinecap="round" />
+
+    {/* ── Horizontal connector where prongs branch off staff ── */}
+    <line x1="22" y1="40" x2="42" y2="40" stroke="#FDF6EC" strokeWidth="2.5" strokeLinecap="round" />
+
+    {/* ── Center prong — straight up, tallest ── */}
+    <path
+      d="M32 40 L32 11"
+      stroke="#FDF6EC" strokeWidth="3" strokeLinecap="butt"
+    />
+    {/* Center prong spear tip */}
+    <polygon points="32,7 28.5,14 35.5,14" fill="#FDF6EC" />
+
+    {/* ── Left prong — curves up and outward to the left ── */}
+    <path
+      d="M22 40 C21 34 18 26 14 17"
+      fill="none" stroke="#FDF6EC" strokeWidth="2.5" strokeLinecap="butt"
+    />
+    {/* Left prong spear tip */}
+    <polygon points="14,13 10.5,19.5 17.5,18.5" fill="#FDF6EC" />
+
+    {/* ── Right prong — curves up and outward to the right ── */}
+    <path
+      d="M42 40 C43 34 46 26 50 17"
+      fill="none" stroke="#FDF6EC" strokeWidth="2.5" strokeLinecap="butt"
+    />
+    {/* Right prong spear tip */}
+    <polygon points="50,13 53.5,19.5 46.5,18.5" fill="#FDF6EC" />
+
+    {/* ── Gold ring at prong-staff junction ── */}
+    <circle cx="32" cy="40" r="2.5" fill="none" stroke="#c8a85a" strokeWidth="1.5" />
+
+    {/* ── Coffee branches from lower staff ── */}
+    <path d="M30 49 C25 48 20 49 17 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="17" cy="52" r="3.8" fill="#c0392b" />
+
+    <path d="M34 49 C39 48 44 49 47 52" fill="none" stroke="#c8a85a" strokeWidth="2" strokeLinecap="round" />
+    <circle cx="47" cy="52" r="3.8" fill="#c0392b" />
   </svg>
 )
 
