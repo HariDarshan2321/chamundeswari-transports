@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
@@ -87,13 +88,14 @@ export default function ServicesPage() {
       <main>
         {/* Page Hero */}
         <section style={{ position: 'relative', padding: '120px 24px 80px', textAlign: 'center', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero/hero-bg.svg"
-            alt="Western Ghats mountains with coffee plantation and transport truck"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          <Image
+            src="/images/hero/hero-bg.jpg"
+            alt="Misty Western Ghats hills of Coorg, Karnataka"
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+            priority
           />
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10, 25, 15, 0.80)' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10, 28, 16, 0.78)' }} />
           <div style={{ position: 'relative', zIndex: 1 }}>
             <h1 className="mb-4 text-4xl font-bold text-white sm:text-5xl">
               Our Transport Services

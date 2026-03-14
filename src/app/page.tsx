@@ -1,5 +1,6 @@
 import fs from 'fs'
 import path from 'path'
+import Image from 'next/image'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
@@ -62,14 +63,14 @@ export default function Home() {
 
         {/* ── Hero Section ── */}
         <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/hero/hero-bg.svg"
-            alt="Western Ghats mountains with coffee plantation and transport truck"
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
+          <Image
+            src="/images/hero/hero-bg.jpg"
+            alt="Misty Western Ghats hills of Coorg, Karnataka"
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'center' }}
+            priority
           />
-          {/* Subtle overlay to ensure text contrast */}
-          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10, 25, 15, 0.48)' }} />
+          <div style={{ position: 'absolute', inset: 0, background: 'rgba(10, 28, 16, 0.62)' }} />
           {/* Hero content */}
           <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', padding: '0 24px', maxWidth: '800px' }}>
             <p style={{
