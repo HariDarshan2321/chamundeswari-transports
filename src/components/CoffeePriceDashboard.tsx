@@ -55,9 +55,9 @@ interface PriceRowProps {
 function PriceRow({ label, price, unit, change }: PriceRowProps) {
   const isRupee = unit.startsWith('₹')
   const formattedPrice = isRupee
-    ? `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}`
+    ? `₹${price.toLocaleString('en-IN', { minimumFractionDigits: 0, maximumFractionDigits: 0 })}/kg`
     : unit === 'USD/tonne'
-    ? `$${price.toLocaleString('en-US')}/t`
+    ? `$${price.toLocaleString('en-US')}/tonne`
     : `$${price.toFixed(2)}/lb`
 
   return (
