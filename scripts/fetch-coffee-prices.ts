@@ -185,16 +185,16 @@ async function main() {
       newArabicaIN = scraped.arabica
       console.log(`  Arabica scraped: ₹${newArabicaIN}/kg`)
     } else {
-      console.log('  Arabica: scrape returned no data, using fallback.')
-      newArabicaIN = FALLBACK_INDIA.arabicaPlantation
+      console.log('  Arabica: scrape returned no data, keeping existing price.')
+      // keep newArabicaIN = existing price → change will be 0 (correct: unknown)
     }
 
     if (scraped.robusta !== null && scraped.robusta > 100) {
       newRobustaIN = scraped.robusta
       console.log(`  Robusta scraped: ₹${newRobustaIN}/kg`)
     } else {
-      console.log('  Robusta: scrape returned no data, using fallback.')
-      newRobustaIN = FALLBACK_INDIA.robusta
+      console.log('  Robusta: scrape returned no data, keeping existing price.')
+      // keep newRobustaIN = existing price → change will be 0 (correct: unknown)
     }
   } catch (err) {
     console.warn('  Coffee Board scrape failed:', (err as Error).message)
